@@ -1,0 +1,172 @@
+:root {
+	color-scheme: light;
+	--ink: #202a2b;
+	--muted: #657170;
+	--paper: #f3f5ef;
+	--line: #c9d1c9;
+	--accent: #d34b32;
+	--frame: #e2e8e1;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	color: var(--ink);
+	background-color: var(--paper);
+	background-image: radial-gradient(#bdc9bf 0.6px, transparent 0.6px);
+	background-size: 15px 15px;
+	font-family: Georgia, "Times New Roman", serif;
+}
+
+.exhibition {
+	width: min(1500px, 100% - 64px);
+	margin: 0 auto;
+	padding: 48px 0 72px;
+}
+
+.page-header {
+	margin-bottom: 38px;
+	padding-bottom: 24px;
+	border-bottom: 1px solid var(--line);
+}
+
+.signature,
+.site-number {
+	color: var(--accent);
+	font-family: "Courier New", monospace;
+	font-size: 0.78rem;
+	font-weight: 700;
+}
+
+.signature {
+	margin: 0 0 14px;
+}
+
+h1 {
+	margin: 0;
+	font-size: clamp(2.4rem, 5vw, 5rem);
+	font-weight: 400;
+	line-height: 0.98;
+}
+
+.intro {
+	margin: 14px 0 0;
+	color: var(--muted);
+	font-size: 1.08rem;
+}
+
+.site-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 24px;
+	align-items: start;
+}
+
+.site-entry {
+	min-width: 0;
+}
+
+.site-heading {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	min-height: 42px;
+}
+
+.site-number {
+	flex: 0 0 auto;
+}
+
+h2 {
+	margin: 0;
+	font-size: 1.35rem;
+	font-weight: 400;
+}
+
+iframe {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	border: 1px solid var(--line);
+	background: var(--frame);
+}
+
+.site-image {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	border: 1px solid var(--line);
+	object-fit: cover;
+}
+
+.date {
+	padding: 18px 2px 8px;
+}
+
+.author {
+	padding: 2px 2px 8px;
+}
+
+.description {
+	/**min-height: 150px;**/
+	margin: 0;
+	padding: 8px 2px 8px;
+	border-bottom: 1px solid var(--line);
+	color: #394443;
+	font-size: 1rem;
+	line-height: 1.7;
+}
+
+.writeup-section {
+	margin-top: 64px;
+	padding: 32px 0 24px;
+	border-top: 1px solid var(--line);
+}
+
+.writeup-content {
+	max-width: 90ch;
+	margin: 0 auto;
+	padding: 0 clamp(20px, 5vw, 72px);
+}
+
+.writeup-content h2 {
+	margin-bottom: 20px;
+	font-size: 2rem;
+}
+
+.writeup-content p {
+	margin: 0;
+	color: #394443;
+	font-size: 1.08rem;
+	line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+	.site-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.exhibition {
+		width: calc(100% - 36px);
+		padding-top: 32px;
+	}
+
+	.page-header {
+		margin-bottom: 28px;
+	}
+
+	.site-grid {
+		grid-template-columns: 1fr;
+		gap: 34px;
+	}
+
+	.description {
+		min-height: 120px;
+	}
+}
+

@@ -1,0 +1,103 @@
+
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+body.game-loading #header,
+body.game-loading .grid,
+body.game-loading #instructions {
+	display: none;
+}
+
+#game_start {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: #fff;
+	text-align: center;
+}
+
+#game_start h1 {
+	max-width: 900px;
+	margin: 0;
+	color: #333;
+	font-size: clamp(32px, 6vw, 64px);
+}
+
+#header {
+	position: relative;
+	top: 50px;
+	width: fit-content;
+	margin: 0 auto;
+	text-align: center;
+	font-size: 50px;
+	color: #333;
+}
+
+.grid {
+	flex: 1;
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	grid-template-rows: repeat(6, 1fr);
+	place-items: center;
+}
+
+
+#instructions {
+	position: relative;
+	bottom: 20px;
+	width: fit-content;
+	margin: 0 auto;
+	text-align: center;
+	font-size: 25px;
+	color: #333;
+}
+
+#game_over {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	background: #fff;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	text-align: center;
+}
+
+#game_over h1 {
+	margin: 0;
+	color: #333;
+	font-size: clamp(32px, 8vw, 72px);
+}
+
+#game_over.visible {
+	display: flex;
+}
+
+#snake {
+  position: fixed;
+  left: 100%;
+  bottom: 50px;
+  width: 100px;
+  height: auto;
+}
+
+#game_over.visible #snake {
+	animation: snake-crawl 8s linear forwards;
+}
+
+@keyframes snake-crawl {
+  from { left: 100%; }
+  to { left: -100px; }
+}
+

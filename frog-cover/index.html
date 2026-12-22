@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!----head element begin---->
+<head>
+  <meta charset="UTF-8">
+  <title>Frog Hider</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!--head element end-->
+
+<!----body element begin---->
+<body class="game-loading">
+
+<!---- Game Screen elements begin ---->
+  <div id="header">**Frog Hider**</div>
+  <div id="countdown" role="timer" aria-live="off" aria-label="Time remaining">0:30</div>
+  
+  <div id="level_one_grid" class="grid levelone-grid">
+    <div class="frog" id="level_one_frog_1"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_2"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_3"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_4"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_5"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_6"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_7"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_8"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_9"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_10"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_11"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_12"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_13"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_14"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_15"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_16"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_17"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_18"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_19"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_20"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_21"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_22"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_23"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_one_frog_24"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+  </div>
+  
+  <div id="level_two_grid" class="grid leveltwo-grid" hidden="hidden" aria-hidden="true">
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="frog" id="level_two_frog_2"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_3"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="frog" id="level_two_frog_6"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_7"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="frog" id="level_two_frog_9"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_10"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_11"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_12"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_13"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_14"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_15"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_16"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_17"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="frog" id="level_two_frog_20"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_two_frog_21"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="frog" id="level_two_frog_24"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+  </div>
+
+  <div id="level_three_grid" class="grid levelthree-grid" hidden="hidden" aria-hidden="true">
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="frog" id="level_three_frog_6"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_three_frog_7"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="frog" id="level_three_frog_10"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_three_frog_11"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="frog" id="level_three_frog_13"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_three_frog_14"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_three_frog_15"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_three_frog_16"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="frog" id="level_three_frog_17"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="frog" id="level_three_frog_20"><img src="gif/frog_12218032.gif" alt="" height="50" width="50"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+    <div class="empty-position" aria-hidden="true"></div>
+  </div>
+  <p id="instructions_lv1"> → Level One: click on each frog to hide them under a leaf ←</p>
+  <p id="instructions_lv2" hidden="hidden" aria-hidden="true"> → Level Two: click on each frog to send them back into hiding ←</p>
+  <p id="instructions_lv3" hidden="hidden" aria-hidden="true"> → Level Three: click on each frog to send them back into hiding ←</p>
+<!---- Game Screen elements end ---->
+
+<!---- Transitional Screens elements begin ---->
+  <div id="game_start">
+    <h1>Please help these frogs go back into hiding! A nasty ugly snake is on the way and they are too cute to be eaten!</h1>
+  </div>
+
+  <div id="stagepass_one">
+    <h1>You have now hidden all of the frogs! But Gary is still hungry..</h1>
+    <img id="snake_forwards" src="gif/snake_12893118.gif" alt="HISSSSSSSSSSSSSSSSSSS....">
+  </div>
+
+  <div id="stagepass_two">
+    <h1>You have now hidden all of the frogs! But Gary is still impatient..</h1>
+    <img id="snake_backwards" src="gif/snake_12893118-ezgif.com-rotate.gif" alt="HISSSSSSSSSSSSSSSSSSS....">
+  </div>
+
+  <div id="stagepass_three">
+    <h1>You have now hidden all of the frogs! And Gary has given up.</h1>
+    <img id="snake_forwards_stage_three" src="gif/snake_12893118.gif" alt="HISSSSSSSSSSSSSSSSSSS....">
+  </div>
+
+  <div id="game_over">
+    <h1>You have not hidden all of the frogs!<br>Why?</h1>
+    <img id="frog_doomed" src="svg/sad_frog.svg" alt="Sad Frog">
+    <img id="active_snake" src="svg/lunch-time_snake.svg" alt="Active Snake">
+    <img id="active_snake_dark-version" src="svg/darklunch-time_snake.svg" alt="Active Snake Dark Version">
+  </div>
+
+  <div id="game_pass">
+    <h1>Our Cute Frogs are Safe Now!!</h1>
+    <img id="happy_frog" src="svg/really_really_cute_frog.svg" alt="Too Smooooth....">
+    <h1>Who's an Excellent Game Player??<br><br>Can I get an A?</h1>
+  </div>
+<!---- Transitional Screens elements end ---->
+
+  <script src="js/script.js"></script> 
+</body>
+</html> 

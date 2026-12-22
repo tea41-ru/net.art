@@ -1,0 +1,308 @@
+/* Style Resetting rule */
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+/* pre-game gamescreen hiding rule  */
+body.game-loading #header,
+body.game-loading #countdown,
+body.game-loading .grid,
+body.game-loading #instructions_lv1,
+body.game-loading #instructions_lv2,
+body.game-loading #instructions_lv3,
+body.game-loading #game_pass {
+	display: none;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* gamescreen rules */
+#header {
+	position: relative;
+	top: 50px;
+	width: fit-content;
+	margin: 0 auto;
+	text-align: center;
+	font-family: "Comic Sans MS", "Comic Sans", cursive;
+	font-size: 50px;
+	color: #333;
+}
+#countdown {
+	width: fit-content;
+	margin: 70px auto 10px;
+	font-family: monospace;
+	font-size: 32px;
+	font-weight: bold;
+	color: #333;
+}
+.grid {
+	flex: 1;
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	grid-template-rows: repeat(6, 1fr);
+	place-items: center;
+}
+
+.leveltwo-grid,
+.levelthree-grid {
+	grid-template-columns: repeat(5, 1fr);
+	grid-template-rows: repeat(5, 1fr);
+}
+
+.empty-position {
+	width: 50px;
+	height: 50px;
+}
+
+#instructions_lv1,
+#instructions_lv2,
+#instructions_lv3 {
+	position: relative;
+	bottom: 20px;
+	width: fit-content;
+	margin: 0 auto;
+	text-align: center;
+	font-family: "Comic Sans MS", "Comic Sans", cursive;
+	font-size: 25px;
+	color: #333;
+}
+
+/* game transition rules -- global */
+#game_start,
+#stagepass_one,
+#stagepass_two,
+#stagepass_three,
+#game_over,
+#game_pass {
+	font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
+
+#game_start {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: #fff;
+	text-align: center;
+}
+#game_start h1 {
+	max-width: 900px;
+	margin: 0;
+	color: #333;
+	font-size: clamp(32px, 6vw, 64px);
+}
+
+/* game transition rules -- stageone */
+#stagepass_one {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	background: #fff;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	text-align: center;
+}
+#stagepass_one h1 {
+	margin: 0;
+	color: #333;
+	font-size: clamp(32px, 8vw, 72px);
+}
+#stagepass_one.visible {
+	display: flex;
+}
+#snake_forwards {
+  position: fixed;
+  left: 100%;
+  bottom: 50px;
+  width: 400px;
+  height: auto;
+}
+#stagepass_one.visible #snake_forwards {
+	animation: snake_forwards-crawl 8s linear forwards;
+}
+@keyframes snake_forwards-crawl {
+  from { left: 100%; }
+  to { left: -400px; }
+}
+
+/* final game pass rules */
+#game_pass {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 300;
+	background: #fff;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	text-align: center;
+}
+
+#game_pass.visible {
+	display: flex;
+}
+
+#game_pass h1 {
+	margin: 0 0 20px;
+	color: #333;
+	font-size: clamp(32px, 8vw, 72px);
+}
+
+#happy_frog {
+	display: none;
+	max-width: min(70vw, 500px);
+	max-height: 60vh;
+	padding-top: 50px;
+}
+
+#game_pass.visible #happy_frog {
+	display: block;
+}
+
+/* game over rules */
+#game_over {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 300;
+	background: #fff;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	text-align: center;
+}
+
+#game_over h1 {
+	margin: 0;
+	color: #333;
+	font-size: clamp(32px, 8vw, 72px);
+}
+
+#game_over img {
+	display: none;
+	max-width: min(70vw, 500px);
+	max-height: 70vh;
+}
+
+#game_over.show-frog_doomed h1,
+#game_over.show-active_snake h1,
+#game_over.show-dark_active_snake h1 {
+	display: none;
+}
+
+#game_over.show-frog_doomed #frog_doomed,
+#game_over.show-active_snake #active_snake,
+#game_over.show-dark_active_snake #active_snake,
+#game_over.show-active_snake #active_snake_dark-version,
+#game_over.show-dark_active_snake #active_snake_dark-version {
+	display: block;
+}
+
+#game_over.show-active_snake #active_snake,
+#game_over.show-dark_active_snake #active_snake,
+#game_over.show-active_snake #active_snake_dark-version,
+#game_over.show-dark_active_snake #active_snake_dark-version {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	transition: opacity 1s ease-in;
+}
+
+#game_over.show-active_snake #active_snake,
+#game_over.show-dark_active_snake #active_snake_dark-version {
+	opacity: 1;
+}
+
+#game_over.show-active_snake #active_snake_dark-version,
+#game_over.show-dark_active_snake #active_snake {
+	opacity: 0;
+}
+
+#game_over.visible {
+	display: flex;
+}
+
+
+/* game transition rules -- stagetwo */
+#stagepass_two {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	background: #fff;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	text-align: center;
+}
+#stagepass_two h1 {
+	margin: 0;
+	color: #333;
+	font-size: clamp(32px, 8vw, 72px);
+}
+#stagepass_two.visible {
+	display: flex;
+}
+#snake_backwards {
+  position: fixed;
+  left: 100%;
+  bottom: 50px;
+  width: 400px;
+  height: auto;
+}
+#stagepass_two.visible #snake_backwards {
+	animation: snake_backwards-crawl 8s linear forwards;
+}
+@keyframes snake_backwards-crawl {
+  from { left: -400px; }
+  to { left: 100%; }
+}
+
+/* game transition rules -- stagethree */
+#stagepass_three {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	background: #fff;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	text-align: center;
+}
+#stagepass_three h1 {
+	margin: 0;
+	color: #333;
+	font-size: clamp(32px, 8vw, 72px);
+}
+#stagepass_three.visible {
+	display: flex;
+}
+#snake_forwards_stage_three {
+  position: fixed;
+  left: 100%;
+  bottom: 50px;
+  width: 400px;
+  height: auto;
+}
+#stagepass_three.visible #snake_forwards_stage_three {
+	animation: snake_forwards-crawl 8s linear forwards;
+}
+@keyframes snake_forwards-crawl {
+  from { left: 100%; }
+  to { left: -400px; }
+}
